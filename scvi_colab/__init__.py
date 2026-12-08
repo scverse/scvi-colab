@@ -1,15 +1,21 @@
 """scvi-colab."""
 
 import logging
-from importlib.metadata import version
 
 from rich.console import Console
 from rich.logging import RichHandler
 
 from ._core import install
 
+# https://github.com/python-poetry/poetry/pull/2366#issuecomment-652418094
+# https://github.com/python-poetry/poetry/issues/144#issuecomment-623927302
+try:
+    import importlib.metadata as importlib_metadata
+except ModuleNotFoundError:
+    import importlib_metadata
+
 package_name = "scvi-colab"
-__version__ = version(package_name)
+__version__ = importlib_metadata.version(package_name)
 
 logger = logging.getLogger(__name__)
 # set the logging level
