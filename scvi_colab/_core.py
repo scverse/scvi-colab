@@ -5,6 +5,8 @@ import subprocess
 import sys
 from warnings import warn
 
+from ._compat import patch_torch_jit_script
+
 logger = logging.getLogger(__name__)
 
 
@@ -92,6 +94,9 @@ def install(
     _run_command(command)
 
     logger.info("Install successful. Testing import.")
+
+    # Must run before scvi-tools imports pyro (torch 2.16 compatibility, see `scvi_colab._compat`).
+    patch_torch_jit_script()
 
     try:
         import scvi  # noqa: F401
