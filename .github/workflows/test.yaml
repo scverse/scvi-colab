@@ -19,6 +19,12 @@ concurrency:
 permissions:
   contents: read
 
+# CI-only torch<2.16 pin until pyro supports torch 2.16. `pip install .[dev]` reads
+# PIP_CONSTRAINT; `scvi_colab.install()` (run by the tests) uses `uv pip`, which reads UV_CONSTRAINT.
+env:
+  PIP_CONSTRAINT: ${{ github.workspace }}/.github/constraints-ci.txt
+  UV_CONSTRAINT: ${{ github.workspace }}/.github/constraints-ci.txt
+
 jobs:
   build:
     runs-on: ubuntu-latest
