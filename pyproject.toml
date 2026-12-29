@@ -29,12 +29,12 @@ dependencies = [
   "rich",
 ]
 optional-dependencies.dev = [
-  "pre-commit>=4",
-  "pynndescent>=0.5.11",
-  "pytest>=8",
-  "pytest-cov>=5",
-  "ruff>=0.16",
-  "scanpy>=1.10",
+  "pre-commit",
+  "pynndescent",
+  "pytest",
+  "pytest-cov",
+  "ruff",
+  "scanpy",
 ]
 urls.Documentation = "https://scvi-tools.org"
 urls.Homepage = "https://github.com/scverse/scvi-colab"
